@@ -1,0 +1,21 @@
+- import_playbook: "{{ root_dir }}/(name-service)/playbook/(name-service)-install-part1.yml"
+  vars:
+      root_dir: "{{ lookup('ansible.builtin.env', 'ROOT_DIR') }}"
+
+- import_playbook: "{{ root_dir }}/(name-service)/playbook/(name-service)-sign-cert.yml"
+  vars:
+      root_dir: "{{ lookup('ansible.builtin.env', 'ROOT_DIR') }}"
+
+- import_playbook: "{{ root_dir }}/(name-service)/playbook/(name-service)-install-part2.yml"
+  vars:
+      root_dir: "{{ lookup('ansible.builtin.env', 'ROOT_DIR') }}"
+
+- import_playbook: "{{ root_dir }}/(name-service)/playbook/(name-service)-install-prometheus.yml"
+  vars:
+      root_dir: "{{ lookup('ansible.builtin.env', 'ROOT_DIR') }}"
+  when: modules.prometheus is defined
+
+- import_playbook: "{{ root_dir }}/(name-service)/playbook/(name-service)-install-teleport.yml"
+  vars:
+      root_dir: "{{ lookup('ansible.builtin.env', 'ROOT_DIR') }}"
+  when: modules.teleport is defined

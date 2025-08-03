@@ -1,0 +1,12 @@
+---
+- name: Installer et configurer teleport sur (name-service)
+  hosts: (name-service)
+  vars_files:
+      - "{{ root_dir }}/main-variables.yml"
+      - "{{ root_dir }}/(name-service)/vars/base.yml"
+      - "{{ root_dir }}/teleport/vars/base.yml"
+   
+  tasks:
+
+    - name: Installation teleport
+      import_tasks: "{{ root_dir }}/teleport/tasks/create-node-linux.yml"

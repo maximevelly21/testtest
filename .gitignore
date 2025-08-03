@@ -1,0 +1,9 @@
+.vscode
+.idea
+.env
+.venv
+*.bkp
+*.DS_Store
+
+# If we want to ignore a specific file , add '.ignore' at the end
+*.ignore

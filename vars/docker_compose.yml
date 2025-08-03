@@ -1,0 +1,6 @@
+    DOCKER:
+      - NAME_FOLDER_DOCKER: 
+        SOURCE_TEMPLATE_DOCKER_COMPOSE: "{{ root_dir }}/(name-service)/templates/docker-compose-postgres-template.yml.j2"
+
+    POSTGRES_IMAGE: postgres:16
+    CONTAINER_POSTGRES_NAME: postgres

@@ -1,0 +1,68 @@
+# Examples for a Jinja template
+
+
+# Set a default value for a variable
+port: {{ nginx_port | default(80) }}
+
+# Force a variable to be defined and isn't empty
+{{ my_var | mandatory }}
+
+# Change a variable to upper or lower string 
+server_name: {{ ansible_hostname | upper/lower }}
+
+# Replace a string by another in a variable
+path: {{ "/usr/local/bin" | replace("/usr", "/opt") }}
+
+
+# Condtions
+{% if enable_feature %}
+  feature_enabled = true
+{% else %}
+  feature_enabled = false
+{% endif %}
+
+{% if env == 'production' %}
+  enable_ssl = true
+{% else %}
+  enable_ssl = false
+{% endif %}
+
+{% if env == 'production' and ssl_enabled %}
+  enable_ssl = true
+{% else %}
+  enable_ssl = false
+{% endif %}
+
+{% if my_var is defined %}
+  Variable is defined: {{ my_var }}
+{% else %}
+  Variable is not defined
+{% endif %}
+
+{% if user is defined %}
+  {% if user == 'admin' %}
+    access_level = 'full'
+  {% else %}
+    access_level = 'limited'
+  {% endif %}
+{% else %}
+  access_level = 'guest'
+{% endif %}
+
+
+# Loops
+{% for item in items %}
+  {{ item }}
+{% endfor %}
+
+{% for service, status in services %}
+  service {{ service }} {{ status }}
+{% endfor %}
+
+
+# Filters
+{% if url | regex_search('^https://') %}
+  secure_connection = true
+{% else %}
+  secure_connection = false
+{% endif %}

@@ -1,0 +1,17 @@
+- name: Déploiement et configuration de (name-service)
+  hosts: (name-service)
+  vars_files:
+    - "{{ root_dir }}/main-variables.yml"
+    - "{{ root_dir }}/proxmox/vars/snapshot.yml"
+
+  tasks:
+    - name: Install snapshot
+      become: yes
+      import_tasks: "{{ root_dir }}/proxmox/tasks/proxmox-snapshot.yml"
+
+    - name: Install package
+      become: yes
+      import_tasks: "{{ root_dir }}/(name-service)/tasks/install-package.yml"
+
+    - name: create key and csr
+      import_tasks: "{{ root_dir }}/easyrsa/tasks/create-ca-client.yml"

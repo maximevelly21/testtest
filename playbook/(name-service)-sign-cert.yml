@@ -1,0 +1,15 @@
+- name: sign-client-in-pki
+  hosts: easyrsa
+  vars_files:
+      - "{{ root_dir }}/main-variables.yml"
+      - "{{ root_dir }}/(name-service)/vars/base.yml"
+      - "{{ root_dir }}/easyrsa/vars/client.yml"
+
+  tasks:
+    - name: create key and csr
+      become: yes
+      import_tasks: "{{ root_dir }}/easyrsa/tasks/sign-client-in-pki.yml"
+
+    - name: Copy CA certificate to server
+      ansible.builtin.command:
+        cmd: scp "{{ modules.easyrsa.pki_base_dir }}/pki/issued/{{ modules.(name-service).hostname }}.{{ domain }}.crt" "{{ modules.(name-service).ip }}:/tmp/{{ file_ssl_cert }}"

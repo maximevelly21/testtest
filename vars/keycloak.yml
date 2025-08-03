@@ -1,0 +1,13 @@
+
+# mainprincipal oidc_discovery_uri:
+nextcloud_oidc_client_id: "(name-service)"
+nextcloud_oidc_client_secret: "OprdC9Yjz94eHA4mRdVi1ddcQ0yaU5QH"
+nextcloud_oidc_redirect_uri: "https://{{ modules.(name-service).(name-service)_name_server }}.{{ domain }}/index.php/apps/openidconnect/oidc"
+oidc_provider_name: keycloak
+
+clients:
+  - client_id: "{{ modules.(name-service).(name-service)_name_server }}"
+    root_url: "{{ modules.(name-service).(name-service)_server_url }}"
+    redirect_uri: "{{ nextcloud_oidc_redirect_uri }}"
+    secret: "{{ (name-service)_oidc_client_secret }}"
+    name: "{{ modules.(name-service).(name-service)_name_server }}"

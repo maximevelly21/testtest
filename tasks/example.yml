@@ -1,0 +1,12 @@
+# Example of a task
+- name: Import task [...]
+  collection: [...]
+    [...]: [...]
+  [...]
+
+# Example to import Jinja template file
+- name: Import template file
+  ansible.builtin.template:
+    src: "{{ source_template }}"
+    dest: "{{ destination_in_the_server }}"
+    mode: "0644" # Rights

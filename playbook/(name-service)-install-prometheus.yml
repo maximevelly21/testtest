@@ -1,0 +1,13 @@
+---
+- name: Installer et configurer Prometheus sur (name-service)
+  hosts: (name-service)
+  become: yes
+  vars_files:
+      - "{{ root_dir }}/main-variables.yml"
+      - "{{ root_dir }}/(name-service)/vars/base.yml"
+      - "{{ root_dir }}/prometheus/vars/client.yml"
+   
+  tasks:
+
+    - name: Installation Node exporter
+      import_tasks: "{{ root_dir }}/prometheus/tasks/install-prometheus-client.yml"

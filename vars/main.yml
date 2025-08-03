@@ -1,0 +1,2 @@
+(name-service)_name_server: (name-service)
+(name-service)_name_fqdn: (name-service).{{ domain }}

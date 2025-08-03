@@ -1,0 +1,16 @@
+- name: Installer et configurer (name-service) part 2
+  hosts: (name-service)
+  become: yes
+  vars_files:
+      - "{{ root_dir }}/main-variables.yml"
+      - "{{ root_dir }}/(name-service)/vars/base.yml"
+
+  tasks:
+    - name: Import and add ca root cert
+      import_tasks: "{{ root_dir }}/easyrsa/tasks/install-cert-ca.yml"
+
+    - name: Make certificate key and certs in folder ssl
+      import_tasks: "{{ root_dir }}/easyrsa/tasks/install-certificate.yml"
+
+    - name: Install (name-service)
+      import_tasks: "{{ root_dir }}/(name-service)/tasks/install-(name-service).yml"

@@ -1,0 +1,14 @@
+file_ssl_cert: "{{ modules.(name-service).hostname }}.{{ domain }}.crt"
+file_ssl_key: "{{ modules.(name-service).hostname}}.{{ domain }}.key"
+ansible_host_ip: "{{ modules.(name-service).ip }}"
+name_server: "{{ modules.(name-service).hostname }}"
+name_server_fqdn: "{{ modules.(name-service).(name-service)_name_fqdn }}"
+proxmox_vmid: "{{ modules.(name-service).vm_id }}"
+snapshot_name: "snapshot_2025"
+description: "Snapshot de la VM {{ modules.(name-service).vm_id }} before install"
+guest_type: "{{ modules.(name-service).guest_type }}"
+
+
+(name-service)_packages:
+  - logiciel1
+  - logiciel2

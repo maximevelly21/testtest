@@ -1,0 +1,19 @@
+---
+- name: Installer et configurer OpenID Connect sur (name-service)
+  hosts: (name-service)
+  become: yes
+  vars_files:
+      - "{{ root_dir }}/main-variables.yml"
+      - "{{ root_dir }}/(name-service)/vars/base.yml"
+      - "{{ root_dir }}/(name-service)/vars/keycloak.yml"
+   
+  tasks:
+
+    - name: Create or verif reaml
+      import_tasks: "{{ root_dir }}/keycloak/tasks/keycloak-realm.yml"
+
+    - name: Create or verif client
+      import_tasks: "{{ root_dir }}/keycloak/tasks/create_client.yml"
+
+    - name: Configure Nextcloud for keycloak
+      import_tasks: "{{ root_dir }}/(name-service)/tasks/(name-service)-keycloak.yml"
